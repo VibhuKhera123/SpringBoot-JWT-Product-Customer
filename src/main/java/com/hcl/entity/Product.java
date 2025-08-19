@@ -1,29 +1,53 @@
 package com.hcl.entity;
 
+import java.util.HashSet;
+import java.util.Set;
+
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
-import jakarta.validation.constraints.NotNull;
+import jakarta.persistence.OneToOne;
 
 @Entity
+@JsonIdentityInfo(
+	generator = ObjectIdGenerators.PropertyGenerator.class,
+	property = "id"
+)
 public class Product {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	
+
 	private String name;
 	private double price;
-	
-	//Many Products can fall under one category
-	@ManyToOne(cascade = CascadeType.ALL)
-	@JoinColumn(name = "c_id")
+
+	// Many Products can fall under one category
+	@ManyToOne
+	@JoinColumn(name = "category_id")
 	private Category category;
 	
-	
+	@OneToOne(cascade = CascadeType.ALL)
+	@JoinColumn(name = "descriptionId")
+	private Description description;
+
+	@ManyToMany(mappedBy = "product", cascade = CascadeType.ALL)
+	private Set<Customer> customer = new HashSet<>();
+
+	public Set<Customer> getCustomer() {
+		return customer;
+	}
+
+	public void setCustomer(Set<Customer> customer) {
+		this.customer = customer;
+	}
 
 	public Category getCategory() {
 		return category;
@@ -58,4 +82,3 @@ public class Product {
 	}
 
 }
-

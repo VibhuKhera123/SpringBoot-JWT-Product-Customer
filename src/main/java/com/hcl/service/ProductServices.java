@@ -47,4 +47,8 @@ public class ProductServices {
 	public List<Product> findPdtByPrice(double price){
 		return productRepo.findByPrice(price);
 	}
+	
+	public Product getAllProductDetails(Long id) {
+		return productRepo.findFullProductById(id);
+	}
 }

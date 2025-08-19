@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 
 @Service
-public class CategoryServices {
+public class CategoryServices{
 	@Autowired
 	private CategoryRepository categoryRepo;
 
@@ -44,7 +44,6 @@ public class CategoryServices {
 				p.setCategory(category);
 			}
 			productRepo.saveAll(pdts);
-			//category.setProducts(pdts);
 			return categoryRepo.save(category);
 		} else {
 			return null;
@@ -54,5 +53,6 @@ public class CategoryServices {
 	public void deleteCategory(Long id) {
 		categoryRepo.deleteById(id);
 	}
+	
 
 }

@@ -13,4 +13,9 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 	List<Product> findByName(@Param("name") String name);
 
 	List<Product> findByPrice(@Param("price") double price);
+	
+	@Query("select p from Product p left join p.category left join Description d on d.product = p where p.id = :id")
+	Product findFullProductById(Long id);
+
+	List<Product> findAllById(Long[] productId);
 }
